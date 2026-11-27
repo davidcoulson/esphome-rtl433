@@ -560,7 +560,7 @@ index 644b70aa..76731358 100644
      if (cfg->verbosity >= LOG_INFO) {
          print_log(LOG_INFO, "rtl_433", "stopping...");
 diff --git a/idf/rtl433_core/src/sdr.c b/idf/rtl433_core/src/sdr.c
-index cef79752..b23d729b 100644
+index cef79752..52d3722f 100644
 --- a/idf/rtl433_core/src/sdr.c
 +++ b/idf/rtl433_core/src/sdr.c
 @@ -24,6 +24,13 @@
@@ -1084,8 +1084,12 @@ index cef79752..b23d729b 100644
  #ifdef SOAPYSDR
      SoapySDRKwargs args = {0};
      if (dev->soapy_dev) {
-@@ -1261,10 +1729,16 @@ int sdr_set_center_freq(sdr_dev_t *dev, uint32_t freq, int verbose)
-             print_logf(LOG_NOTICE, "SDR", "Tuned to %s.", nice_freq(sdr_get_center_freq(dev)));
+@@ -1258,13 +1726,19 @@ int sdr_set_center_freq(sdr_dev_t *dev, uint32_t freq, int verbose)
+         if (r < 0)
+             print_log(LOG_WARNING, __func__, "Failed to set center freq.");
+         else
+-            print_logf(LOG_NOTICE, "SDR", "Tuned to %s.", nice_freq(sdr_get_center_freq(dev)));
++            print_logf(LOG_NOTICE, "SDR", "Tuned to %s, sampling at %u S/s.", nice_freq(sdr_get_center_freq(dev)), sdr_get_sample_rate(dev));
      }
  
 +    if (r < 0)
